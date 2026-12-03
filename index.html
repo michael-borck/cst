@@ -41,34 +41,58 @@ sup a{text-decoration:none;}
 .gold{color:var(--gold);} .amber{color:var(--amber);}
 .cond{font-family:"Barlow Condensed",sans-serif;}
 
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:rgba(13,39,68,.96);backdrop-filter:blur(6px);}
-nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:0;padding-bottom:0;}
+/* nav + progress bar */
+nav{position:sticky;top:0;z-index:20;background:rgba(13,39,68,.97);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(13,39,68,.12);}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:0;padding-bottom:0;justify-content:space-between;}
 nav .wrap::-webkit-scrollbar{display:none;}
-nav a{flex:none;color:#cfe0f0;text-decoration:none;font-family:"Barlow Condensed";font-weight:700;font-size:16px;letter-spacing:.1em;
-  text-transform:uppercase;padding:13px 10px;}
-nav a:hover{color:var(--amber);}
+nav a{flex:none;color:#cfe0f0;text-decoration:none;font-family:"Barlow Condensed";font-weight:700;font-size:15.5px;letter-spacing:.1em;
+  text-transform:uppercase;padding:12px 10px;border-bottom:3px solid transparent;transition:color .2s,border-color .2s;}
+nav a:hover,nav a.active{color:var(--amber);}
+nav a.active{border-bottom-color:var(--amber);}
+.prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--sky),var(--amber));transition:width .08s linear;}
 
 /* header */
-header{padding:28px 0 34px;}
+header{padding:24px 0 28px;}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
 .logo{width:210px;height:auto;display:block;margin-left:-4px;}
 .byline{font-size:15px;color:var(--muted);line-height:1.35;text-align:right;}
 .byline b{display:block;color:var(--ink);font-size:18px;}
-.kicker{margin:30px 0 8px;font-family:"Barlow Condensed";font-weight:700;font-size:17px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);
+.kicker{margin:24px 0 8px;font-family:"Barlow Condensed";font-weight:700;font-size:17px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);
   display:flex;align-items:center;gap:12px;}
 .kicker::after{content:"";flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--gold));}
-h1{font-weight:800;font-size:clamp(42px,8.4vw,76px);line-height:.93;color:var(--navy);letter-spacing:-.005em;}
-.hero{display:block;width:100%;max-width:520px;margin:24px auto 6px;}
-.companion{margin-top:18px;font-size:15px;color:var(--muted);}
+h1{font-weight:800;font-size:clamp(40px,8vw,72px);line-height:.94;color:var(--navy);letter-spacing:-.005em;}
+.hero{display:block;width:100%;max-width:480px;margin:20px auto 6px;}
+.companion{margin-top:12px;font-size:15px;color:var(--muted);}
+.quickbar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;}
+.quickbar .btn{margin:0;font-size:17px;padding:8px 14px;}
+.quickbar .btn.ghost{background:var(--paper);color:var(--navy);border:1.5px solid var(--line);}
+.quickbar .btn.ghost:hover{background:var(--ice);border-color:var(--blue);}
 
 /* summary */
-.tldr{background:var(--cream);border-left:6px solid var(--gold);border-radius:6px;padding:20px 22px 6px;margin:0 0 8px;}
+.tldr{background:var(--cream);border-left:6px solid var(--gold);border-radius:6px;padding:18px 22px 6px;margin:0 0 8px;}
 .tldr .lab{margin-bottom:8px;}
-.tldr p{font-size:19px;}
+.tldr p{font-size:18.5px;}
+
+/* collapsible deep-dives */
+details.fold{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:0;overflow:hidden;}
+details.fold summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  font-family:"Barlow Condensed";font-weight:800;font-size:26px;color:var(--navy);user-select:none;}
+details.fold summary::-webkit-details-marker{display:none;}
+details.fold summary span.hint{font-family:"Barlow",sans-serif;font-size:14.5px;font-weight:600;color:var(--blue);white-space:nowrap;}
+details.fold summary::after{content:"+";font-family:"Barlow Condensed";font-size:30px;line-height:1;color:var(--gold);flex:none;margin-left:6px;}
+details.fold[open] summary{border-bottom:1px solid var(--line);background:#fff;}
+details.fold[open] summary::after{content:"\2212";}
+details.fold .fold-body{padding:18px 20px 14px;background:#fff;}
+
+/* floating back-to-top */
+#topbtn{position:fixed;right:18px;bottom:18px;z-index:15;background:var(--navy);color:var(--amber);border:1.5px solid rgba(242,179,61,.5);
+  border-radius:99px;padding:8px 14px;font-family:"Barlow Condensed";font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;box-shadow:0 4px 14px rgba(13,39,68,.24);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;transform:translateY(8px);}
+#topbtn.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+#topbtn:hover{background:var(--blue);color:#fff;}
 
 /* section scaffolding */
-section{padding:48px 0;}
+section{padding:36px 0;}
 .lab{font-family:"Barlow Condensed";font-weight:700;font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
 .lab .rq{letter-spacing:.06em;color:#fff;background:var(--navy);border-radius:4px;padding:1px 8px;margin-left:8px;white-space:nowrap;}
 .shead{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
@@ -262,13 +286,13 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:26px 0 4
   </defs>
 </svg>
 
-<header>
+<header id="top">
   <div class="wrap">
     <div class="top">
       <img class="logo" src="curtin-logo.jpg" alt="Curtin University" width="900" height="159">
-      <div class="byline"><b>Michael Borck</b>School of Marketing and Management<br>Faculty of Business and Law, Curtin University</div>
+      <div class="byline"><b>Michael Borck</b>School of Management and Marketing<br>Faculty of Business and Law, Curtin University</div>
     </div>
-    <div class="kicker">Cognitive strategy transfer</div>
+    <div class="kicker">Cognitive strategy transfer · ACIS 2026</div>
     <h1>Why <span class="gold">human management skills</span> are the secret to better AI</h1>
     <svg class="hero" viewBox="-97 -32 210 64" role="img" aria-label="A gear split down the middle: the dashed left half is the form, from the model; the solid gold right half is the substance, from you">
       <g transform="scale(.6)">
@@ -297,13 +321,19 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:26px 0 4
       <p>The prompting techniques that work best are old human strategies. Show your working. Write a clear brief. Break the job into steps. Check the result against a standard.</p>
       <p>A language model has read about all of them, so it can follow their <b>form</b>. It can't supply their <b>substance</b>. You bring the goal, the context and, above all, a check from outside the model. That is why people who already manage complex work well tend to get the most out of AI.</p>
     </div>
-    <p class="companion">This page goes with my research poster. It adds a worked example, a checklist you can use tomorrow, and linked references. Superscript numbers match the poster. <a href="poster-A1.pdf">Download the poster (PDF, 1 MB)</a>.</p>
+    <div class="quickbar" aria-label="Quick actions">
+      <a class="btn" href="acis-2026-slides.pdf">ACIS 2026 slides (PDF, 1.4 MB)</a>
+      <a class="btn alt" href="poster-A1.pdf">Poster (PDF, 1 MB)</a>
+      <a class="btn ghost" href="#try">6-step checklist &darr;</a>
+      <a class="btn ghost" href="#ask">Collaborate / paper &darr;</a>
+    </div>
+    <p class="companion">Companion page for my ACIS 2026 paper, talk and poster. Superscript numbers link directly to sources below.</p>
   </div>
 </header>
 
 <nav aria-label="Sections"><div class="wrap">
-  <a href="#problem">Problem</a><a href="#pattern">Pattern</a><a href="#mechanism">Mechanism</a><a href="#example">Example</a><a href="#boundaries">Boundaries</a><a href="#sowhat">So what</a><a href="#try">Try it</a><a href="#ask">Ask me</a><a href="#refs">References</a>
-</div></nav>
+  <a href="#problem">Problem</a><a href="#mechanism">Framework</a><a href="#boundaries">Boundaries</a><a href="#sowhat">So what</a><a href="#try">Checklist</a><a href="#ask">Collaborate</a>
+</div><div class="prog" id="prog" aria-hidden="true"></div></nav>
 
 <!-- PROBLEM -->
 <section class="dark" id="problem">
@@ -420,28 +450,31 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:26px 0 4
 </section>
 
 <!-- WORKED EXAMPLE -->
-<section id="example">
+<section id="example" style="padding:20px 0">
   <div class="wrap">
-    <div class="lab">What it looks like in practice</div>
-    <h2>Same model, same task, different substance</h2>
-    <p class="lead" style="margin-top:14px">Say you need a one-page summary of this quarter's customer complaints for the leadership team.</p>
-    <div class="ex">
-      <div class="prompt weak">
-        <span class="k">Form only</span>
-        <blockquote>Summarise our customer complaints this quarter and recommend three actions. Think step by step.</blockquote>
-        <p>You'll get something fluent and well organised. It may invent trends, round numbers it never counted, and recommend things that sound like every other complaints report. "Think step by step" triggers the form of analysis. Nothing grounds it in your data or checks the result.</p>
+    <details class="fold">
+      <summary><span>Worked example: same model, same task, different substance</span><span class="hint">Expand example</span></summary>
+      <div class="fold-body">
+        <p class="lead">Say you need a one-page summary of this quarter's customer complaints for the leadership team.</p>
+        <div class="ex">
+          <div class="prompt weak">
+            <span class="k">Form only</span>
+            <blockquote>Summarise our customer complaints this quarter and recommend three actions. Think step by step.</blockquote>
+            <p>You'll get something fluent and well organised. It may invent trends, round numbers it never counted, and recommend things that sound like every other complaints report. "Think step by step" triggers the form of analysis. Nothing grounds it in your data or checks the result.</p>
+          </div>
+          <div class="prompt strong">
+            <span class="k">Form plus substance</span>
+            <span class="pill g"><svg><use href="#i-anchor"/></svg>Grounding</span>
+            <blockquote>Attached is the complaints export for July to September, 412 rows. The readers are the leadership team. They'll use this to decide where two extra support staff go next quarter. Use the categories in column D. Don't estimate anything that isn't in the file.</blockquote>
+            <span class="pill t"><svg><use href="#i-bolt"/></svg>Triggering</span>
+            <blockquote>Work in steps. Count by category. Compare with last quarter's counts on the second sheet. Then pick the three biggest changes and suggest one action for each.</blockquote>
+            <span class="pill j"><svg><use href="#i-judge"/></svg>Judgment</span>
+            <div class="outside">This part happens <b>outside the model</b>. Check the category counts with a pivot table. Ask the team lead who handles complaints whether the top three match what they see.</div>
+          </div>
+        </div>
+        <p class="note">Typing "are you sure?" isn't a check. The model runs it through the same process that made the error, which is exactly what happened with the 52 citations. For references, the outside check is looking each one up in the library catalogue or at doi.org.</p>
       </div>
-      <div class="prompt strong">
-        <span class="k">Form plus substance</span>
-        <span class="pill g"><svg><use href="#i-anchor"/></svg>Grounding</span>
-        <blockquote>Attached is the complaints export for July to September, 412 rows. The readers are the leadership team. They'll use this to decide where two extra support staff go next quarter. Use the categories in column D. Don't estimate anything that isn't in the file.</blockquote>
-        <span class="pill t"><svg><use href="#i-bolt"/></svg>Triggering</span>
-        <blockquote>Work in steps. Count by category. Compare with last quarter's counts on the second sheet. Then pick the three biggest changes and suggest one action for each.</blockquote>
-        <span class="pill j"><svg><use href="#i-judge"/></svg>Judgment</span>
-        <div class="outside">This part happens <b>outside the model</b>. Check the category counts with a pivot table. Ask the team lead who handles complaints whether the top three match what they see.</div>
-      </div>
-    </div>
-    <p class="note">Typing "are you sure?" isn't a check. The model runs it through the same process that made the error, which is exactly what happened with the 52 citations. For references, the outside check is looking each one up in the library catalogue or at doi.org.</p>
+    </details>
   </div>
 </section>
 
@@ -517,10 +550,12 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:26px 0 4
       <a class="btn" href="mailto:michael.borck@curtin.edu.au?subject=CST%20poster%3A%20my%20existing%20AI%20skill">Email your answer</a>
     </div>
 
-    <div class="lab">The paper</div>
+    <div class="lab">The paper &amp; slides</div>
     <h3 style="margin-top:6px">Accepted at ACIS 2026</h3>
-    <p>The conceptual paper behind this poster was accepted at the 37th Australasian Conference on Information Systems (Perth, 30 Nov &ndash; 4 Dec 2026) and appears in the conference proceedings. Email me for a copy in the meantime &mdash; an open-access version is coming.</p>
-    <a class="btn alt" href="mailto:michael.borck@curtin.edu.au?subject=CST%20paper%3A%20copy%20request">Request a copy</a>
+    <p>The conceptual paper behind this site was accepted at the 37th Australasian Conference on Information Systems (Perth, 30 Nov &ndash; 4 Dec 2026) and appears in the conference proceedings. Email me for a copy in the meantime &mdash; an open-access version is coming.</p>
+    <a class="btn" href="acis-2026-slides.pdf">Download slides (PDF)</a>
+    <a class="btn alt" href="mailto:michael.borck@curtin.edu.au?subject=CST%20paper%3A%20copy%20request">Request the paper</a>
+    <a class="btn alt" href="poster-A1.pdf">Download poster (PDF)</a>
 
     <h3>What comes next</h3>
     <p>The framework makes predictions. These studies test them:</p>
@@ -534,29 +569,34 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:26px 0 4
 </section>
 
 <!-- REFERENCES -->
-<section id="refs">
+<section id="refs" style="padding:24px 0 36px">
   <div class="wrap">
-    <div class="lab">References</div>
-    <h2>Sources</h2>
-    <p class="note" style="margin-top:10px">Numbers match the superscripts on the poster.</p>
-    <ol class="refs">
-      <li id="r1" data-n="1"><span>Mata v. Avianca, Inc., 678 F. Supp. 3d 443 (S.D.N.Y. 2023). Opinion and order on sanctions. <a href="https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/">Justia</a></span></li>
-      <li id="r2" data-n="2"><span>The Register. (2025). Deloitte to refund Australian government over AI errors in report. <a href="https://www.theregister.com/2025/10/06/deloitte_ai_report_australia/">theregister.com</a></span></li>
-      <li id="r3" data-n="3"><span>GPTZero. (2026). Chasing the hallucinations: KPMG's AI-powered attempt at redefining excellence. <a href="https://gptzero.me/news/investigations-kpmg/">gptzero.me</a></span></li>
-      <li id="r4" data-n="4"><span>Markus, M. L., &amp; Silver, M. S. (2008). A foundation for the study of IT effects: A new look at DeSanctis and Poole's concepts of structural features and spirit. <i>Journal of the Association for Information Systems, 9</i>(10/11), 609&#8211;632. <a href="https://doi.org/10.17705/1jais.00176">doi:10.17705/1jais.00176</a></span></li>
-      <li id="r5" data-n="5"><span>Strong, D. M., Volkoff, O., Johnson, S. A., Pelletier, L. R., et al. (2014). A theory of organization-EHR affordance actualization. <i>Journal of the Association for Information Systems, 15</i>(2). <a href="https://doi.org/10.17705/1jais.00353">doi:10.17705/1jais.00353</a></span></li>
-      <li id="r6" data-n="6"><span>Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., et al. (2022). Chain-of-thought prompting elicits reasoning in large language models. <i>NeurIPS</i>. <a href="https://arxiv.org/abs/2201.11903">arXiv:2201.11903</a></span></li>
-      <li id="r7" data-n="7"><span>Kojima, T., Gu, S. S., Reid, M., Matsuo, Y., &amp; Iwasawa, Y. (2022). Large language models are zero-shot reasoners. <i>NeurIPS</i>. <a href="https://arxiv.org/abs/2205.11916">arXiv:2205.11916</a></span></li>
-      <li id="r8" data-n="8"><span>Mollick, E. (2026). Management as AI superpower. <i>One Useful Thing</i>. <a href="https://www.oneusefulthing.org/p/management-as-ai-superpower">oneusefulthing.org</a></span></li>
-      <li id="r9" data-n="9"><span>Osmani, A. (2025). How to write a good spec for AI agents. <a href="https://addyosmani.com/blog/good-spec/">addyosmani.com</a></span></li>
-      <li id="r10" data-n="10"><span>Turpin, M., Michael, J., Perez, E., &amp; Bowman, S. R. (2023). Language models don't always say what they think: Unfaithful explanations in chain-of-thought prompting. <i>NeurIPS</i>. <a href="https://arxiv.org/abs/2305.04388">arXiv:2305.04388</a></span></li>
-      <li id="r11" data-n="11"><span>Cao, Q., Wang, Y., Qin, P., Zhang, S., &amp; Xie, P. (2026). LLMs know when they know, but do not act on it: A metacognitive harness for test-time scaling. <a href="https://arxiv.org/abs/2605.14186">arXiv:2605.14186</a></span></li>
-      <li id="r12" data-n="12"><span>Huang, J., Chen, X., Mishra, S., Zheng, H. S., Yu, A. W., et al. (2024). Large language models cannot self-correct reasoning yet. <i>ICLR</i>. <a href="https://arxiv.org/abs/2310.01798">arXiv:2310.01798</a></span></li>
-      <li id="r13" data-n="13"><span>Dell'Acqua, F., McFowland III, E., Mollick, E. R., Lifshitz-Assaf, H., et al. (2026). Navigating the jagged technological frontier: Field experimental evidence of the effects of AI on knowledge worker productivity and quality. <i>Organization Science, 37</i>(2). <a href="https://doi.org/10.1287/orsc.2025.21838">doi:10.1287/orsc.2025.21838</a></span></li>
-      <li id="r14" data-n="14"><span>Zhao, C., Tan, Z., Ma, P., Li, D., Jiang, B., et al. (2025). Is chain-of-thought reasoning of LLMs a mirage? A data distribution lens. <a href="https://arxiv.org/abs/2508.01191">arXiv:2508.01191</a></span></li>
-    </ol>
+    <details class="fold" id="refs-fold">
+      <summary><span>Sources &amp; references (14)</span><span class="hint">Expand citations</span></summary>
+      <div class="fold-body">
+        <p class="note" style="margin-bottom:12px">Numbers match the superscripts in the text and on the poster.</p>
+        <ol class="refs">
+          <li id="r1" data-n="1"><span>Mata v. Avianca, Inc., 678 F. Supp. 3d 443 (S.D.N.Y. 2023). Opinion and order on sanctions. <a href="https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/">Justia</a></span></li>
+          <li id="r2" data-n="2"><span>The Register. (2025). Deloitte to refund Australian government over AI errors in report. <a href="https://www.theregister.com/2025/10/06/deloitte_ai_report_australia/">theregister.com</a></span></li>
+          <li id="r3" data-n="3"><span>GPTZero. (2026). Chasing the hallucinations: KPMG's AI-powered attempt at redefining excellence. <a href="https://gptzero.me/news/investigations-kpmg/">gptzero.me</a></span></li>
+          <li id="r4" data-n="4"><span>Markus, M. L., &amp; Silver, M. S. (2008). A foundation for the study of IT effects: A new look at DeSanctis and Poole's concepts of structural features and spirit. <i>Journal of the Association for Information Systems, 9</i>(10/11), 609&#8211;632. <a href="https://doi.org/10.17705/1jais.00176">doi:10.17705/1jais.00176</a></span></li>
+          <li id="r5" data-n="5"><span>Strong, D. M., Volkoff, O., Johnson, S. A., Pelletier, L. R., et al. (2014). A theory of organization-EHR affordance actualization. <i>Journal of the Association for Information Systems, 15</i>(2). <a href="https://doi.org/10.17705/1jais.00353">doi:10.17705/1jais.00353</a></span></li>
+          <li id="r6" data-n="6"><span>Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., et al. (2022). Chain-of-thought prompting elicits reasoning in large language models. <i>NeurIPS</i>. <a href="https://arxiv.org/abs/2201.11903">arXiv:2201.11903</a></span></li>
+          <li id="r7" data-n="7"><span>Kojima, T., Gu, S. S., Reid, M., Matsuo, Y., &amp; Iwasawa, Y. (2022). Large language models are zero-shot reasoners. <i>NeurIPS</i>. <a href="https://arxiv.org/abs/2205.11916">arXiv:2205.11916</a></span></li>
+          <li id="r8" data-n="8"><span>Mollick, E. (2026). Management as AI superpower. <i>One Useful Thing</i>. <a href="https://www.oneusefulthing.org/p/management-as-ai-superpower">oneusefulthing.org</a></span></li>
+          <li id="r9" data-n="9"><span>Osmani, A. (2025). How to write a good spec for AI agents. <a href="https://addyosmani.com/blog/good-spec/">addyosmani.com</a></span></li>
+          <li id="r10" data-n="10"><span>Turpin, M., Michael, J., Perez, E., &amp; Bowman, S. R. (2023). Language models don't always say what they think: Unfaithful explanations in chain-of-thought prompting. <i>NeurIPS</i>. <a href="https://arxiv.org/abs/2305.04388">arXiv:2305.04388</a></span></li>
+          <li id="r11" data-n="11"><span>Cao, Q., Wang, Y., Qin, P., Zhang, S., &amp; Xie, P. (2026). LLMs know when they know, but do not act on it: A metacognitive harness for test-time scaling. <a href="https://arxiv.org/abs/2605.14186">arXiv:2605.14186</a></span></li>
+          <li id="r12" data-n="12"><span>Huang, J., Chen, X., Mishra, S., Zheng, H. S., Yu, A. W., et al. (2024). Large language models cannot self-correct reasoning yet. <i>ICLR</i>. <a href="https://arxiv.org/abs/2310.01798">arXiv:2310.01798</a></span></li>
+          <li id="r13" data-n="13"><span>Dell'Acqua, F., McFowland III, E., Mollick, E. R., Lifshitz-Assaf, H., et al. (2026). Navigating the jagged technological frontier: Field experimental evidence of the effects of AI on knowledge worker productivity and quality. <i>Organization Science, 37</i>(2). <a href="https://doi.org/10.1287/orsc.2025.21838">doi:10.1287/orsc.2025.21838</a></span></li>
+          <li id="r14" data-n="14"><span>Zhao, C., Tan, Z., Ma, P., Li, D., Jiang, B., et al. (2025). Is chain-of-thought reasoning of LLMs a mirage? A data distribution lens. <a href="https://arxiv.org/abs/2508.01191">arXiv:2508.01191</a></span></li>
+        </ol>
+      </div>
+    </details>
   </div>
 </section>
+
+<a id="topbtn" href="#top" aria-label="Back to top">&uarr; Top</a>
 
 <footer>
   <div class="wrap">
@@ -569,6 +609,42 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:26px 0 4
 /* 52 citation cards, two real (same positions as the poster). */
 (function(){var c=document.getElementById('cites'),real={9:1,34:1},h='';
   for(var i=0;i<52;i++)h+='<i'+(real[i]?' class="r"':'')+'></i>';c.innerHTML=h;})();
+
+/* Auto-open references accordion when any citation superscript (#r1..#r14) is clicked. */
+(function(){
+  var fold=document.getElementById('refs-fold');
+  function openIfRef(hash){
+    if(/^#r\d+$/.test(hash) && fold){
+      fold.open=true;
+      var el=document.querySelector(hash);
+      if(el) setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'center'});},20);
+    }
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#r"]');
+    if(a) openIfRef(a.getAttribute('href'));
+  });
+  if(location.hash) openIfRef(location.hash);
+})();
+
+/* Scroll-spy active nav item, reading progress bar, and floating back-to-top button. */
+(function(){
+  var prog=document.getElementById('prog'), topbtn=document.getElementById('topbtn');
+  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function onScroll(){
+    var y=window.scrollY, max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+    if(prog) prog.style.width=(Math.min(1,y/max)*100)+'%';
+    if(topbtn) topbtn.classList.toggle('show',y>520);
+    var cur=-1;
+    for(var i=0;i<targets.length;i++){
+      if(targets[i] && targets[i].getBoundingClientRect().top<=120) cur=i;
+    }
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
 </script>
 </body>
 </html>
